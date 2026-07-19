@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Imperial, Udaipur — Digital Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon: #6E1423;
+    --maroon-deep: #4C0E19;
+    --gold: #C68A2E;
+    --gold-soft: #E4C078;
+    --ivory: #FAF3E7;
+    --ivory-2: #F3E9D8;
+    --teal: #0B3D3E;
+    --ink: #2A1810;
+    --ink-soft: #8A7360;
+    --veg: #2E7D32;
+    --nonveg: #A61C1C;
+    --card: #FFFFFF;
+    --radius-arch: 130px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(198,138,46,0.06), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(110,20,35,0.05), transparent 45%),
+      var(--ivory);
+    font-family:'Jost', sans-serif;
+    color:var(--ink);
+    padding-bottom:70px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Ornamental divider (signature motif reused everywhere) ---------- */
+  .flourish{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:0 auto;
+  }
+  .flourish .line{
+    height:1px;
+    width:34px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+  }
+  .flourish .line.right{background:linear-gradient(90deg, var(--gold), transparent);}
+  .flourish svg{width:16px;height:16px;flex-shrink:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    max-height:560px;
+    min-height:420px;
+    overflow:hidden;
+    background:var(--maroon-deep);
+  }
+  .hero-img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover;
+    opacity:0.55;
+    transform:scale(1.08);
+    animation:heroZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{ from{transform:scale(1.08);} to{transform:scale(1);} }
+  .hero-overlay{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(76,14,25,0.35) 0%, rgba(76,14,25,0.55) 55%, var(--ivory) 100%);
+  }
+  .hero-frame{
+    position:absolute; inset:14px;
+    border:1px solid rgba(228,192,120,0.55);
+    pointer-events:none;
+  }
+  .hero-frame::before,.hero-frame::after,
+  .hero-frame-r::before,.hero-frame-r::after{content:'';position:absolute;width:18px;height:18px;border:1px solid var(--gold-soft);}
+  .hero-content{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    color:var(--ivory);
+  }
+  .crest{
+    width:64px;height:64px;
+    border:1.5px solid var(--gold-soft);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;
+    letter-spacing:2px;
+    margin-bottom:18px;
+    background:rgba(250,243,231,0.06);
+    animation:fadeDown 1s ease both;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin:0 0 10px 0;
+    animation:fadeDown 1s ease .1s both;
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(38px, 8vw, 64px);
+    margin:0;
+    letter-spacing:1px;
+    animation:fadeDown 1s ease .2s both;
+  }
+  .hero .sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ivory-2);
+    margin:10px 0 18px 0;
+    animation:fadeDown 1s ease .3s both;
+  }
+  .hero .locale{
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    animation:fadeDown 1s ease .4s both;
+  }
+  @keyframes fadeDown{ from{opacity:0; transform:translateY(-12px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- STICKY CATEGORY NAV ---------- */
+  .nav-wrap{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(250,243,231,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(198,138,46,0.25);
+  }
+  .nav-scroll{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding:12px 16px;
+    max-width:640px;
+    margin:0 auto;
+    scrollbar-width:none;
+  }
+  .nav-scroll::-webkit-scrollbar{display:none;}
+  .nav-pill{
+    flex-shrink:0;
+    font-family:'Jost', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.5px;
+    padding:8px 16px;
+    border-radius:20px;
+    border:1px solid rgba(198,138,46,0.35);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .nav-pill.active{
+    background:var(--maroon);
+    border-color:var(--maroon);
+    color:var(--ivory);
+    box-shadow:0 4px 10px rgba(110,20,35,0.25);
+  }
+
+  /* ---------- MENU CONTAINER ---------- */
+  .menu-container{max-width:640px;margin:0 auto;padding:8px 16px 0;}
+
+  .section-block{padding-top:38px;scroll-margin-top:70px;}
+  .section-head{text-align:center;margin-bottom:26px;}
+  .section-eyebrow{
+    font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:6px;
+  }
+  .section-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:30px;
+    color:var(--maroon);
+    margin:0 0 10px 0;
+  }
+  .section-note{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:420px;
+    margin:10px auto 0;
+  }
+
+  /* Signature banner for the Rajasthani Specials section */
+  .signature-banner{
+    background:linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+    border-radius:18px;
+    padding:22px 20px;
+    text-align:center;
+    color:var(--ivory);
+    margin-bottom:26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .signature-banner::before{
+    content:'';
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg, rgba(228,192,120,0.05) 0 2px, transparent 2px 22px);
+  }
+  .signature-banner .section-title{color:var(--gold-soft);}
+  .signature-banner .section-note{color:rgba(250,243,231,0.75);}
+  .signature-banner .section-eyebrow{color:var(--gold-soft);}
+
+  /* ---------- MENU CARD (perspective wrapper for 3D tilt) ---------- */
+  .menu-item{
+    background:var(--card);
+    border-radius:18px;
+    display:flex;
+    padding:14px;
+    margin-bottom:16px;
+    align-items:center;
+    box-shadow:0 6px 18px rgba(76,14,25,0.06);
+    border:1px solid rgba(198,138,46,0.12);
+    transform-style:preserve-3d;
+    transition:transform .18s ease, box-shadow .18s ease;
+    will-change:transform;
+    opacity:0;
+    transform:translateY(18px);
+  }
+  .menu-item.revealed{
+    animation:riseIn .6s ease forwards;
+  }
+  @keyframes riseIn{ to{opacity:1; transform:translateY(0);} }
+  .menu-item:hover{
+    box-shadow:0 16px 30px rgba(76,14,25,0.16);
+  }
+
+  /* Arch-shaped image frame — the recurring jharokha motif */
+  .item-img-container{
+    position:relative;
+    width:92px;height:100px;min-width:92px;
+    border-radius: var(--radius-arch) var(--radius-arch) 8px 8px;
+    overflow:hidden;
+    background:var(--ivory-2);
+    border:2px solid var(--gold-soft);
+    transform:translateZ(20px);
+  }
+  .item-img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .badge{
+    position:absolute; top:6px; left:6px;
+    width:14px;height:14px;
+    border:1.5px solid #fff;
+    background:#fff;
+    border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 3px rgba(0,0,0,0.25);
+  }
+  .badge-dot{width:8px;height:8px;border-radius:50%;}
+  .veg .badge-dot{background:var(--veg); border:1px solid var(--veg);}
+  .nonveg .badge-dot{background:var(--nonveg); border:1px solid var(--nonveg);}
+
+  .item-details{
+    flex-grow:1; padding-left:16px;
+    display:flex; flex-direction:column; justify-content:center;
+    transform:translateZ(10px);
+  }
+  .item-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:18.5px;
+    margin:0 0 4px 0;
+    color:var(--ink);
+  }
+  .item-desc{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:0 0 9px 0;
+    line-height:1.45;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .item-price{
+    font-family:'Cormorant Garamond', serif;
+    font-size:18px;
+    font-weight:700;
+    color:var(--gold);
+    margin:0;
+    letter-spacing:0.3px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    text-align:center;
+    margin-top:50px;
+    padding:34px 20px 10px;
+  }
+  .footer .crest{margin:0 auto 14px;}
+  .footer-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--maroon);
+    margin:14px 0 4px;
+  }
+  .footer-locale{
+    font-size:11px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .footer small{
+    display:block;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:14px;
+    letter-spacing:0.5px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1666097465771-1723915b5130?w=1200&q=80" alt="Udaipur skyline by the lake">
+    <div class="hero-overlay"></div>
+    <div class="hero-frame"></div>
+    <div class="hero-content">
+      <div class="crest">HI</div>
+      <p class="eyebrow">Hotel Imperial</p>
+      <h1>Imperial Table</h1>
+      <p class="sub">A menu of royal Mewar flavours</p>
+      <p class="locale">Dabok · Udaipur, Rajasthan</p>
+    </div>
+  </div>
+
+  <!-- STICKY NAV -->
+  <div class="nav-wrap">
+    <div class="nav-scroll" id="navScroll">
+      <button class="nav-pill active" data-target="starters">Starters</button>
+      <button class="nav-pill" data-target="specials">Rajasthani Specials</button>
+      <button class="nav-pill" data-target="mains">Main Course</button>
+      <button class="nav-pill" data-target="sweets">Desserts &amp; Drinks</button>
+    </div>
+  </div>
+
+  <div class="menu-container">
+
+    <!-- STARTERS -->
+    <section class="section-block" id="starters">
+      <div class="section-head">
+        <p class="section-eyebrow">To Begin</p>
+        <h2 class="section-title">Starters &amp; Snacks</h2>
+        <div class="flourish"><span class="line"></span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 8 8 8 8 12C8 16 12 16 12 22C12 16 16 16 16 12C16 8 12 8 12 2Z" fill="#C68A2E"/></svg>
+        <span class="line right"></span></div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container veg-wrap">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?w=200&q=80" alt="Paneer Tikka Sherazi">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Paneer Tikka Sherazi</h3>
+          <p class="item-desc">Cottage cheese marinated in saffron yogurt and spices, char-grilled in the tandoor.</p>
+          <p class="item-price">₹280</p>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=200&q=80" alt="Crispy Rajasthani Samosa">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Crispy Rajasthani Samosa</h3>
+          <p class="item-desc">Golden pastry filled with spiced potato and peas, served with tamarind chutney.</p>
+          <p class="item-price">₹120</p>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge nonveg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80" alt="Tandoori Chicken Tikka">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Tandoori Chicken Tikka</h3>
+          <p class="item-desc">Chicken marinated overnight in yogurt and red chilli, charcoal-grilled to order.</p>
+          <p class="item-price">₹320</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAJASTHANI SPECIALS -->
+    <section class="section-block" id="specials">
+      <div class="signature-banner">
+        <p class="section-eyebrow">The House Selection</p>
+        <h2 class="section-title">Royal Rajasthani Specials</h2>
+        <p class="section-note">Recipes carried down from Mewar's royal kitchens, cooked slow, the traditional way.</p>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge nonveg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&q=80" alt="Laal Maas">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Laal Maas</h3>
+          <p class="item-desc">Mewar's legendary fiery mutton curry, slow-cooked with mathania chillies and garlic.</p>
+          <p class="item-price">₹420</p>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&q=80" alt="Dal Baati Churma">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Dal Baati Churma</h3>
+          <p class="item-desc">Baked wheat rounds with five-lentil dal and sweet ghee churma, a true Rajasthani classic.</p>
+          <p class="item-price">₹260</p>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=200&q=80" alt="Gatte ki Sabzi">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Gatte ki Sabzi</h3>
+          <p class="item-desc">Steamed gram-flour dumplings simmered in a tangy spiced yogurt curry.</p>
+          <p class="item-price">₹230</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN COURSE -->
+    <section class="section-block" id="mains">
+      <div class="section-head">
+        <p class="section-eyebrow">The Feast</p>
+        <h2 class="section-title">Main Course</h2>
+        <div class="flourish"><span class="line"></span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 8 8 8 8 12C8 16 12 16 12 22C12 16 16 16 16 12C16 8 12 8 12 2Z" fill="#C68A2E"/></svg>
+        <span class="line right"></span></div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge nonveg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80" alt="Boneless Butter Chicken">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Boneless Butter Chicken</h3>
+          <p class="item-desc">Tandoori chicken simmered in a rich tomato-butter gravy, mildly spiced and creamy.</p>
+          <p class="item-price">₹380</p>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&q=80" alt="Dal Makhani Shahi">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Dal Makhani Shahi</h3>
+          <p class="item-desc">Black lentils, slow-simmered overnight with butter and cream, mildly spiced.</p>
+          <p class="item-price">₹240</p>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=200&q=80" alt="Hyderabadi Veg Biryani">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Hyderabadi Veg Biryani</h3>
+          <p class="item-desc">Fragrant basmati layered with vegetables and whole spices, slow-cooked on dum.</p>
+          <p class="item-price">₹260</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESSERTS & DRINKS -->
+    <section class="section-block" id="sweets">
+      <div class="section-head">
+        <p class="section-eyebrow">To Finish</p>
+        <h2 class="section-title">Desserts &amp; Beverages</h2>
+        <div class="flourish"><span class="line"></span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 8 8 8 8 12C8 16 12 16 12 22C12 16 16 16 16 12C16 8 12 8 12 2Z" fill="#C68A2E"/></svg>
+        <span class="line right"></span></div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=200&q=80" alt="Ghewar with Rabri">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Ghewar with Rabri</h3>
+          <p class="item-desc">Disc-shaped Rajasthani sweet, soaked in syrup and topped with sweetened rabri.</p>
+          <p class="item-price">₹190</p>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-img-container">
+          <div class="badge veg"><div class="badge-dot"></div></div>
+          <img class="item-img" src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=200&q=80" alt="Masala Chaas">
+        </div>
+        <div class="item-details">
+          <h3 class="item-name">Masala Chaas</h3>
+          <p class="item-desc">Chilled buttermilk blended with roasted cumin, mint and black salt.</p>
+          <p class="item-price">₹70</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="crest">HI</div>
+    <p class="footer-name">Hotel Imperial</p>
+    <p class="footer-locale">Dabok · Udaipur, Rajasthan</p>
+    <div class="flourish"><span class="line"></span>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 8 8 8 8 12C8 16 12 16 12 22C12 16 16 16 16 12C16 8 12 8 12 2Z" fill="#C68A2E"/></svg>
+    <span class="line right"></span></div>
+    <small>Prices are inclusive of applicable taxes · Subject to change without prior notice</small>
+  </div>
+
+<script>
+  // ---- Scroll-spy for sticky nav ----
+  const pills = document.querySelectorAll('.nav-pill');
+  const sections = document.querySelectorAll('.section-block');
+  const navScroll = document.getElementById('navScroll');
+
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      const el = document.getElementById(p.dataset.target);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        pills.forEach(p => p.classList.remove('active'));
+        const match = document.querySelector(`.nav-pill[data-target="${entry.target.id}"]`);
+        if (match) {
+          match.classList.add('active');
+          match.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+        }
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  sections.forEach(s => spy.observe(s));
+
+  // ---- Reveal-on-scroll for menu cards ----
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.menu-item').forEach(item => revealObserver.observe(item));
+
+  // ---- Subtle 3D tilt on hover (desktop) ----
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (isFinePointer) {
+    document.querySelectorAll('.menu-item').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(600px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(0)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
